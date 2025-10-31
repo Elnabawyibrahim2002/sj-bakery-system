@@ -1,0 +1,3956 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sj Bakery Customers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #FFD700;
+            --light: #FFF8DC;
+            --dark: #5D4037;
+            --success: #28a745;
+            --info: #17a2b8;
+            --eslam: #8B4513;
+            --mohamed: #D2691E;
+            --abdalrhman: #5D4037;
+            --evening: #2E8B57;
+            --abdelaziz: #A52A2A;
+            --export: #6A5ACD;
+            --download: #20c997;
+            --error: #dc3545;
+            --delete: #dc3545;
+            --warning: #ffc107;
+            --copy: #6f42c1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e6e6e6 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* تصميم الهيدر المحسن */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeInDown 0.8s ease;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .company-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            object-fit: contain;
+            box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2);
+            border: 2px solid var(--primary);
+            transition: all 0.3s ease;
+            background: white;
+            padding: 3px;
+        }
+
+        .company-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(139, 69, 19, 0.3);
+            border-color: var(--secondary);
+        }
+
+        .app-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .developer-info {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--light) 0%, #fff 100%);
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+            border: 1px solid var(--secondary);
+            box-shadow: 0 2px 5px rgba(210, 105, 30, 0.2);
+        }
+
+        /* زر تغيير اللغة */
+        .language-switcher {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .language-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .language-flag {
+            width: 24px;
+            height: 18px;
+            border-radius: 3px;
+            object-fit: cover;
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 150px;
+            z-index: 101;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .language-dropdown.show {
+            display: flex;
+        }
+
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            color: #333;
+            text-align: left;
+            width: 100%;
+        }
+
+        .language-option:hover {
+            background: #f5f5f5;
+            transform: translateX(-3px);
+        }
+
+        .language-option.active {
+            background: var(--light);
+            color: var(--primary);
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 25px;
+            animation: fadeIn 1s ease;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 45px 15px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .clear-search.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .clear-search:hover {
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .search-btn {
+            padding: 0 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 14px;
+            height: 50px;
+        }
+
+        .search-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .suggestion-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .suggestion-item:hover, .suggestion-item.active {
+            background: var(--light);
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .suggestion-details {
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            gap: 10px;
+        }
+
+        .suggestion-salesman {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+
+        .suggestion-area {
+            background: var(--secondary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+
+        .filters-stats-container {
+            transition: all 0.3s ease;
+        }
+
+        .filters-stats-container.hidden {
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .filter-btn.active {
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .filter-btn.all-btn.active {
+            background: var(--primary);
+        }
+
+        .filter-btn.eslam-btn.active {
+            background: var(--eslam);
+        }
+
+        .filter-btn.mohamed-btn.active {
+            background: var(--mohamed);
+        }
+
+        .filter-btn.abdalrhman-btn.active {
+            background: var(--abdalrhman);
+        }
+
+        .filter-btn.evening-btn.active {
+            background: var(--evening);
+        }
+
+        .filter-btn.abdelaziz-btn.active {
+            background: var(--abdelaziz);
+        }
+
+        .filter-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Advanced Sliding Filter Styles */
+        .sliding-filter-container {
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .sliding-filter-container.default-active {
+            display: block;
+        }
+
+        .sliding-filter-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .sliding-filter-toggle:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 69, 19, 0.4);
+        }
+
+        .sliding-filter-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .sliding-filter-content.active {
+            display: block;
+        }
+
+        .sliding-filter-toggle .fa-chevron-up {
+            display: none;
+        }
+
+        .sliding-filter-toggle.active .fa-chevron-down {
+            display: none;
+        }
+
+        .sliding-filter-toggle.active .fa-chevron-up {
+            display: inline-block;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            position: relative;
+        }
+
+        .filter-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-label i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .modern-select {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%238B4513' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 14px;
+        }
+
+        .modern-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .advanced-filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .advanced-filter .filter-btn {
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .advanced-filter .filter-btn.active {
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .advanced-filter .filter-btn.eslam-btn.active {
+            background: var(--eslam);
+        }
+
+        .advanced-filter .filter-btn.mohamed-btn.active {
+            background: var(--mohamed);
+        }
+
+        .advanced-filter .filter-btn.abdalrhman-btn.active {
+            background: var(--abdalrhman);
+        }
+
+        .advanced-filter .filter-btn:not(.eslam-btn):not(.mohamed-btn):not(.abdalrhman-btn).active {
+            background: var(--primary);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .clear-btn {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid #ddd;
+        }
+
+        .clear-btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            animation: fadeIn 1.2s ease;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1;
+            margin: 0 10px;
+            transition: transform 0.3s ease;
+            animation: slideUp 0.5s ease;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .results {
+            animation: fadeIn 1.4s ease;
+        }
+
+        .customer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.5s ease;
+            transform-origin: top;
+        }
+
+        .customer-card:nth-child(1) { animation-delay: 0.1s; }
+        .customer-card:nth-child(2) { animation-delay: 0.2s; }
+        .customer-card:nth-child(3) { animation-delay: 0.3s; }
+        .customer-card:nth-child(4) { animation-delay: 0.4s; }
+        .customer-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .customer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .customer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .customer-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .customer-area {
+            background: var(--light);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .customer-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-icon {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .customer-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-link:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--info);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-link:hover {
+            background: #138496;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .copy-btn-inside {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .copy-btn-inside:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .export-small {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background: var(--export);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .export-small:hover {
+            background: #5A4FCF;
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .price-badge {
+            background: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* نظام الإشعارات المحسّن */
+        .notification-system {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .notification {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transform: translateX(400px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .notification.hiding {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+
+        .notification::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 5s linear;
+        }
+
+        .notification.show::before {
+            transform: scaleX(1);
+        }
+
+        .notification.success {
+            border-left-color: var(--success);
+        }
+
+        .notification.success::before {
+            background: var(--success);
+        }
+
+        .notification.error {
+            border-left-color: var(--error);
+        }
+
+        .notification.error::before {
+            background: var(--error);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+
+        .notification.warning::before {
+            background: var(--warning);
+        }
+
+        .notification.info {
+            border-left-color: var(--info);
+        }
+
+        .notification.info::before {
+            background: var(--info);
+        }
+
+        .notification-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: white;
+        }
+
+        .notification.success .notification-icon {
+            background: var(--success);
+        }
+
+        .notification.error .notification-icon {
+            background: var(--error);
+        }
+
+        .notification.warning .notification-icon {
+            background: var(--warning);
+        }
+
+        .notification.info .notification-icon {
+            background: var(--info);
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #2d3748;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .notification-message {
+            font-size: 0.85rem;
+            color: #718096;
+            line-height: 1.4;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: #a0aec0;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .notification-close:hover {
+            color: #718096;
+            background: #f7fafc;
+        }
+
+        .notification-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .notification-progress-bar {
+            height: 100%;
+            background: currentColor;
+            opacity: 0.3;
+            width: 100%;
+            transform: scaleX(1);
+            transform-origin: left;
+            transition: transform linear;
+        }
+
+        /* إشعارات التفاعل */
+        .notification-action {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .notification-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .notification-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .notification-btn.secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .notification-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* إشعارات المجموعة */
+        .notification-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .notification-group-header {
+            background: #f7fafc;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .notification-group-count {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .notification-group-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* أنيميشن الإشعارات */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(66, 153, 225, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(66, 153, 225, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(66, 153, 225, 0);
+            }
+        }
+
+        .notification.important {
+            animation: pulse 2s infinite;
+            border: 2px solid var(--warning);
+        }
+
+        /* الأزرار العائمة المحسنة - تم التعديل ليكون في أقصى اليمين */
+        .floating-buttons {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .floating-buttons.show {
+            display: flex;
+        }
+
+        .floating-main-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--abdelaziz), #8B0000);
+        }
+
+        .floating-main-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .floating-menu {
+            position: absolute;
+            top: 0;
+            right: 70px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            padding: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 180px;
+            z-index: 1000;
+            animation: fadeInLeft 0.3s ease;
+        }
+
+        .floating-menu.show {
+            display: flex;
+        }
+
+        .floating-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            color: #333;
+            text-align: left;
+            width: 100%;
+        }
+
+        .floating-menu-item:hover {
+            background: #f5f5f5;
+            transform: translateX(-3px);
+        }
+
+        .floating-menu-item.download {
+            color: var(--download);
+        }
+
+        .floating-menu-item.delete-last {
+            color: #fd7e14;
+        }
+
+        .floating-menu-item.delete-all {
+            color: var(--delete);
+        }
+
+        .floating-main-btn .tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .floating-main-btn:hover .tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Professional Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-title {
+            color: #2d3748;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            color: #718096;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .customer-info {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 24px 0;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .info-value {
+            color: #2d3748;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .price-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .price-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            animation: pulse 1.5s infinite;
+        }
+
+        .price-input::placeholder {
+            color: #a0aec0;
+            font-weight: normal;
+        }
+
+        .modal-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .modal-btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .modal-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .skip-btn {
+            background: #f7fafc;
+            color: #718096;
+            border: 2px solid #e2e8f0;
+        }
+
+        .skip-btn:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            border: 2px solid #48bb78;
+            box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(72, 187, 120, 0.4);
+        }
+
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(102, 126, 234, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        .time-badge {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .customer-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stat-card {
+                margin: 0;
+            }
+            
+            .customer-actions {
+                flex-direction: column;
+            }
+            
+            .customer-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-btn {
+                width: 100%;
+                margin-top: 5px;
+            }
+            
+            .filters {
+                flex-direction: column;
+            }
+            
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .advanced-filter-buttons {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+            
+            .modal-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .floating-buttons {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+                transform: none;
+            }
+
+            .floating-main-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .floating-menu {
+                right: 60px;
+                min-width: 160px;
+            }
+
+            .notification-system {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                width: auto;
+            }
+
+            .notification {
+                padding: 12px;
+            }
+
+            .map-link,
+            .phone-link {
+                padding-right: 40px;
+            }
+
+            .copy-btn-inside {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+
+            .logo-container {
+                gap: 12px;
+            }
+            
+            .company-logo {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .app-title {
+                font-size: 1.5rem;
+            }
+            
+            .developer-info {
+                font-size: 0.8rem;
+                padding: 4px 10px;
+            }
+
+            .language-switcher {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-bottom: 15px;
+                display: flex;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- زر تغيير اللغة -->
+        <div class="language-switcher">
+            <button class="language-btn" id="languageBtn" onclick="toggleLanguageDropdown()">
+                <img src="https://i.ibb.co/3mW35h59/us.png" alt="English" class="language-flag">
+                <span id="currentLanguage">English</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="language-dropdown" id="languageDropdown">
+                <button class="language-option" onclick="changeLanguage('en')">
+                    <img src="https://i.ibb.co/3mW35h59/us.png" alt="English" class="language-flag">
+                    <span>English</span>
+                </button>
+                <button class="language-option" onclick="changeLanguage('ar')">
+                    <img src="https://i.ibb.co/MkJQgM5h/download.png" alt="العربية" class="language-flag">
+                    <span>العربية</span>
+                </button>
+                <button class="language-option" onclick="changeLanguage('bn')">
+                    <img src="https://i.ibb.co/S4ZnccXG/banghal.png" alt="বাংলা" class="language-flag">
+                    <span>বাংলা</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- الهيدر المحسن -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/BVKnytjF/3783617-ico.png" 
+                     alt="Sj Bakery Logo" 
+                     class="company-logo">
+                <h1 class="app-title" data-i18n="appTitle">Sj Bakery</h1>
+            </div>
+            <div class="developer-info" data-i18n="developerInfo">
+                Developed by Elnabawy Ibrahim
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search by customer name...">
+                    <button class="clear-search" id="clearSearch" onclick="clearSearch()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <button class="search-btn" onclick="searchCustomer()">
+                    <i class="fas fa-search"></i> <span data-i18n="searchButton">Search</span>
+                </button>
+            </div>
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+
+        <div class="filters-stats-container" id="filtersStatsContainer">
+            <div class="filters">
+                <button class="filter-btn all-btn active" onclick="showAllCustomers()" data-i18n="allFilter">All</button>
+                <button class="filter-btn evening-btn" onclick="showEveningOrders()" data-i18n="eveningFilter">Evening Orders</button>
+                <button class="filter-btn abdelaziz-btn" onclick="showAbdelazizSheet()" data-i18n="abdelazizFilter">sheet m.abdelaziz</button>
+            </div>
+
+            <!-- Advanced Sliding Filter - يظهر تلقائياً في الصفحة الرئيسية -->
+            <div class="sliding-filter-container default-active" id="slidingFilterContainer">
+                <button class="sliding-filter-toggle" onclick="toggleSlidingFilter()">
+                    <i class="fas fa-filter"></i>
+                    <span data-i18n="advancedFilters">Advanced Filters</span>
+                    <i class="fas fa-chevron-down" id="slidingFilterIcon"></i>
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <div class="sliding-filter-content" id="slidingFilterContent">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label class="filter-label">
+                                <i class="fas fa-users"></i>
+                                <span data-i18n="filterBySalesman">Filter by Sales Man</span>
+                            </label>
+                            <div class="advanced-filter-buttons" id="salesManButtons">
+                                <!-- الأزرار ستضاف تلقائياً من البيانات -->
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">
+                                <i class="fas fa-truck"></i>
+                                <span data-i18n="filterByDriver">Filter by Driver</span>
+                            </label>
+                            <select id="driverSelect" class="modern-select" onchange="applyAdvancedFilters()">
+                                <option value="" data-i18n="allDrivers">All Drivers</option>
+                                <!-- الخيارات ستضاف تلقائياً من البيانات -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="action-btn clear-btn" onclick="clearAdvancedFilters()">
+                            <i class="fas fa-broom"></i>
+                            <span data-i18n="clearFilters">Clear Filters</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCustomers">0</div>
+                    <div class="stat-label" data-i18n="totalCustomers">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeSales">0</div>
+                    <div class="stat-label" data-i18n="salesMan">Sales Man</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAreas">0</div>
+                    <div class="stat-label" data-i18n="coverageAreas">Coverage Areas</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <i class="fas fa-spinner"></i>
+            <div data-i18n="loadingData">Loading data from Google Sheet...</div>
+        </div>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <!-- نظام الإشعارات -->
+    <div class="notification-system" id="notificationSystem"></div>
+
+    <!-- الأزرار العائمة المحسنة - تم تعديل موقعها ليكون في أقصى اليمين -->
+    <div class="floating-buttons" id="floatingButtons">
+        <div class="floating-menu" id="floatingMenu">
+            <button class="floating-menu-item download" onclick="downloadAbdelazizSheet()">
+                <i class="fas fa-download"></i>
+                <span data-i18n="downloadSheet">Download Sheet</span>
+            </button>
+            <button class="floating-menu-item delete-last" onclick="deleteLastCustomer()">
+                <i class="fas fa-user-times"></i>
+                <span data-i18n="deleteLastCustomer">Delete Last Customer</span>
+            </button>
+            <button class="floating-menu-item delete-all" onclick="showDeleteAllConfirmation()">
+                <i class="fas fa-trash-alt"></i>
+                <span data-i18n="deleteAllData">Delete All Data</span>
+            </button>
+        </div>
+        <button class="floating-main-btn" id="floatingMainBtn" onclick="toggleFloatingMenu()">
+            <i class="fas fa-tools"></i>
+            <span class="tooltip" data-i18n="sheetActions">Sheet Actions</span>
+        </button>
+    </div>
+
+    <!-- Professional Modal -->
+    <div class="modal" id="totalPriceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <h2 class="modal-title" data-i18n="addTotalPrice">Add Total Price</h2>
+                <p class="modal-subtitle" data-i18n="enterTotalAmount">Enter the total amount for this customer order</p>
+            </div>
+            
+            <div class="customer-info">
+                <div class="info-item">
+                    <span class="info-label" data-i18n="customer">Customer:</span>
+                    <span class="info-value" id="modalCustomerName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label" data-i18n="salesRep">Sales Rep:</span>
+                    <span class="info-value" id="modalSalesMan">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label" data-i18n="area">Area:</span>
+                    <span class="info-value" id="modalArea">-</span>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label" for="totalPriceInput" data-i18n="totalPriceAmount">Total Price Amount</label>
+                <input type="number" 
+                       id="totalPriceInput" 
+                       class="price-input" 
+                       data-i18n-placeholder="enterAmount" 
+                       placeholder="Enter amount (0.00)" 
+                       min="0" 
+                       step="0.01"
+                       onkeypress="handleEnterKey(event)">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn skip-btn" onclick="handleSkip()">
+                    <i class="fas fa-forward"></i>
+                    <span data-i18n="skip">Skip</span>
+                </button>
+                <button class="modal-btn add-btn" onclick="handleAddTotal()">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-i18n="addTotal">Add Total</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal for Abdelaziz Sheet -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h2 class="modal-title" data-i18n="managerOnly">This section is for the manager only.</h2>
+                <p class="modal-subtitle" data-i18n="enterPasswordAbdelaziz">Enter password to access Abdelaziz sheet</p>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label" for="passwordInput" data-i18n="password">Password</label>
+                <input type="password" 
+                       id="passwordInput" 
+                       class="price-input" 
+                       data-i18n-placeholder="enterPassword" 
+                       placeholder="Enter password" 
+                       onkeypress="handlePasswordEnter(event)">
+                <div id="passwordError" style="color: var(--error); font-size: 0.9rem; margin-top: 8px; display: none;">
+                    <i class="fas fa-exclamation-circle"></i> <span data-i18n="incorrectPassword">Incorrect password</span>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn skip-btn" onclick="closePasswordModal()">
+                    <i class="fas fa-times"></i>
+                    <span data-i18n="cancel">Cancel</span>
+                </button>
+                <button class="modal-btn add-btn" onclick="verifyPassword()">
+                    <i class="fas fa-unlock"></i>
+                    <span data-i18n="accessSheet">Access Sheet</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal for Export Button -->
+    <div class="modal" id="exportPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="modal-title" data-i18n="adminOnly">This feature is for the application administrator.</h2>
+                <p class="modal-subtitle" data-i18n="enterPasswordExport">Enter password to export customer data</p>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label" for="exportPasswordInput" data-i18n="password">Password</label>
+                <input type="password" 
+                       id="exportPasswordInput" 
+                       class="price-input" 
+                       data-i18n-placeholder="enterExportPassword" 
+                       placeholder="Enter export password" 
+                       onkeypress="handleExportPasswordEnter(event)">
+                <div id="exportPasswordError" style="color: var(--error); font-size: 0.9rem; margin-top: 8px; display: none;">
+                    <i class="fas fa-exclamation-circle"></i> <span data-i18n="incorrectPassword">Incorrect password</span>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn skip-btn" onclick="closeExportPasswordModal()">
+                    <i class="fas fa-times"></i>
+                    <span data-i18n="cancel">Cancel</span>
+                </button>
+                <button class="modal-btn add-btn" onclick="verifyExportPassword()">
+                    <i class="fas fa-upload"></i>
+                    <span data-i18n="authorizeExport">Authorize Export</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Google Sheet URLs
+        const mainSheetUrl = 'https://docs.google.com/spreadsheets/d/11Pe0ggfEW13bvd8959SpMMN-pdWrmEnA_xct6XHD7jY/export?format=csv';
+        const eveningOrdersSheetUrl = 'https://docs.google.com/spreadsheets/d/1bfwD0F5gbn3Bpt0sZpUquNFzVY8fRPwhIIGVjoSF8d8/export?format=csv';
+        const abdelazizSheetUrl = 'https://docs.google.com/spreadsheets/d/1pv-QE1EmjCpl4MK-KKkDMe31HkcnGUIyHA0KoMfg2jI/export?format=csv';
+        const abdelazizScriptUrl = 'https://script.google.com/macros/s/AKfycbylluq5mwXENJ-dq87a8eaGWFX0EYBAyh8Kp2CxPdAugJ1HaSs-xyb1cjkSuwxQzkU8/exec';
+        
+        // Password configurations
+        const CORRECT_PASSWORD = "Sj123";
+        const CORRECT_EXPORT_PASSWORD = "SjElnabawy";
+
+        // Password status in localStorage
+        const PASSWORD_STATUS = {
+            ABDELAZIZ_ACCESS_GRANTED: 'abdelaziz_access_granted',
+            EXPORT_ACCESS_GRANTED: 'export_access_granted'
+        };
+
+        // All customers data
+        let customers = [];
+        let eveningOrders = [];
+        let abdelazizCustomers = [];
+        let currentDataSource = 'main';
+        let currentFilter = 'all';
+        let isSearching = false;
+        let currentCustomerData = null;
+        let currentExportCustomerData = null;
+
+        // Advanced filter variables
+        let currentSalesManFilter = '';
+        let currentDriverFilter = '';
+        let allSalesMen = [];
+        let allDrivers = [];
+        let isSlidingFilterOpen = false;
+
+        // DOM elements
+        const searchInput = document.getElementById('searchInput');
+        const suggestions = document.getElementById('suggestions');
+        const resultsDiv = document.getElementById('results');
+        const loadingDiv = document.getElementById('loading');
+        const filtersStatsContainer = document.getElementById('filtersStatsContainer');
+        const clearSearchBtn = document.getElementById('clearSearch');
+        const floatingButtons = document.getElementById('floatingButtons');
+        const floatingMenu = document.getElementById('floatingMenu');
+        const floatingMainBtn = document.getElementById('floatingMainBtn');
+
+        // Advanced filter elements
+        const slidingFilterContainer = document.getElementById('slidingFilterContainer');
+        const slidingFilterContent = document.getElementById('slidingFilterContent');
+        const slidingFilterToggle = document.querySelector('.sliding-filter-toggle');
+        const salesManButtons = document.getElementById('salesManButtons');
+        const driverSelect = document.getElementById('driverSelect');
+
+        // Language elements
+        const languageBtn = document.getElementById('languageBtn');
+        const languageDropdown = document.getElementById('languageDropdown');
+        const currentLanguageSpan = document.getElementById('currentLanguage');
+
+        // نظام اللغات
+        const translations = {
+            en: {
+                appTitle: "Sj Bakery",
+                developerInfo: "Developed by Elnabawy Ibrahim",
+                searchPlaceholder: "Search by customer name...",
+                searchButton: "Search",
+                allFilter: "All",
+                eveningFilter: "Evening Orders",
+                abdelazizFilter: "sheet m.abdelaziz",
+                advancedFilters: "Advanced Filters",
+                filterBySalesman: "Filter by Sales Man",
+                filterByDriver: "Filter by Driver",
+                allDrivers: "All Drivers",
+                clearFilters: "Clear Filters",
+                totalCustomers: "Total Customers",
+                salesMan: "Sales Man",
+                coverageAreas: "Coverage Areas",
+                loadingData: "Loading data from Google Sheet...",
+                downloadSheet: "Download Sheet",
+                deleteLastCustomer: "Delete Last Customer",
+                deleteAllData: "Delete All Data",
+                sheetActions: "Sheet Actions",
+                addTotalPrice: "Add Total Price",
+                enterTotalAmount: "Enter the total amount for this customer order",
+                customer: "Customer",
+                salesRep: "Sales Rep",
+                area: "Area",
+                totalPriceAmount: "Total Price Amount",
+                enterAmount: "Enter amount (0.00)",
+                skip: "Skip",
+                addTotal: "Add Total",
+                managerOnly: "This section is for the manager only.",
+                enterPasswordAbdelaziz: "Enter password to access Abdelaziz sheet",
+                password: "Password",
+                enterPassword: "Enter password",
+                incorrectPassword: "Incorrect password",
+                cancel: "Cancel",
+                accessSheet: "Access Sheet",
+                adminOnly: "This feature is for the application administrator.",
+                enterPasswordExport: "Enter password to export customer data",
+                enterExportPassword: "Enter export password",
+                authorizeExport: "Authorize Export",
+                notSpecified: "Not specified",
+                viewOnMap: "View on Map",
+                callNow: "Call Now",
+                noResults: "No results found",
+                tryAgain: "Try Again",
+                // إشعارات جديدة
+                exportSuccessful: "Export Successful",
+                exportedWithoutPrice: "exported without adding price",
+                exportedWithPrice: "exported - Total",
+                total: "Total",
+                exportError: "Export Error",
+                mapLinkCopied: "Map link copied to clipboard",
+                phoneCopied: "Phone number copied to clipboard",
+                copied: "Copied",
+                copiedSuccessfully: "Copied successfully",
+                dataLoaded: "Data Loaded",
+                customersLoaded: "customers loaded successfully",
+                confirmDelete: "⚠️ Confirm Delete",
+                confirmDeleteMessage: "Are you sure you want to delete all data from Abdelaziz sheet? This action cannot be undone!",
+                yesDelete: "Yes, Delete All",
+                downloadSuccessful: "Download Successful",
+                fileDownloaded: "File downloaded",
+                confirmSkip: "Are you sure you want to skip adding total price?",
+                searchResults: "Search Results",
+                foundResults: "Found",
+                resultsFor: "results for",
+                noResultsFor: "No results found for",
+                openTime: "Open Time",
+                phone: "Phone"
+            },
+            ar: {
+                appTitle: "مخبز SJ",
+                developerInfo: "تم التطوير بواسطة النبوي إبراهيم",
+                searchPlaceholder: "البحث باسم العميل...",
+                searchButton: "بحث",
+                allFilter: "الكل",
+                eveningFilter: "طلبات المساء",
+                abdelazizFilter: "شيت عبدالعزيز",
+                advancedFilters: "الفلاتر المتقدمة",
+                filterBySalesman: "تصفية حسب مندوب المبيعات",
+                filterByDriver: "تصفية حسب السائق",
+                allDrivers: "جميع السائقين",
+                clearFilters: "مسح الفلاتر",
+                totalCustomers: "إجمالي العملاء",
+                salesMan: "مندوب المبيعات",
+                coverageAreas: "مناطق التغطية",
+                loadingData: "جاري تحميل البيانات من جوجل شيت...",
+                downloadSheet: "تحميل الشيت",
+                deleteLastCustomer: "حذف آخر عميل",
+                deleteAllData: "حذف جميع البيانات",
+                sheetActions: "إجراءات الشيت",
+                addTotalPrice: "إضافة السعر الإجمالي",
+                enterTotalAmount: "أدخل المبلغ الإجمالي لطلب هذا العميل",
+                customer: "العميل",
+                salesRep: "مندوب المبيعات",
+                area: "المنطقة",
+                totalPriceAmount: "مبلغ السعر الإجمالي",
+                enterAmount: "أدخل المبلغ (0.00)",
+                skip: "تخطي",
+                addTotal: "إضافة الإجمالي",
+                managerOnly: "هذا القسم مخصص للمدير فقط.",
+                enterPasswordAbdelaziz: "أدخل كلمة المرور للوصول إلى شيت عبدالعزيز",
+                password: "كلمة المرور",
+                enterPassword: "أدخل كلمة المرور",
+                incorrectPassword: "كلمة المرور غير صحيحة",
+                cancel: "إلغاء",
+                accessSheet: "الوصول إلى الشيت",
+                adminOnly: "هذه الميزة مخصصة لمسؤول التطبيق فقط.",
+                enterPasswordExport: "أدخل كلمة المرور لتصدير بيانات العملاء",
+                enterExportPassword: "أدخل كلمة مرور التصدير",
+                authorizeExport: "تفويض التصدير",
+                notSpecified: "غير محدد",
+                viewOnMap: "عرض على الخريطة",
+                callNow: "اتصال الآن",
+                noResults: "لم يتم العثور على نتائج",
+                tryAgain: "حاول مرة أخرى",
+                // إشعارات جديدة
+                exportSuccessful: "تم التصدير بنجاح",
+                exportedWithoutPrice: "تم تصديره بدون إضافة سعر",
+                exportedWithPrice: "تم تصديره - الإجمالي",
+                total: "الإجمالي",
+                exportError: "خطأ في التصدير",
+                mapLinkCopied: "تم نسخ رابط الخريطة إلى الحافظة",
+                phoneCopied: "تم نسخ رقم الهاتف إلى الحافظة",
+                copied: "تم النسخ",
+                copiedSuccessfully: "تم النسخ بنجاح",
+                dataLoaded: "تم تحميل البيانات",
+                customersLoaded: "عميل تم تحميلهم بنجاح",
+                confirmDelete: "⚠️ تأكيد الحذف",
+                confirmDeleteMessage: "هل أنت متأكد أنك تريد حذف جميع البيانات من شيت عبدالعزيز؟ لا يمكن التراجع عن هذا الإجراء!",
+                yesDelete: "نعم، احذف الكل",
+                downloadSuccessful: "تم التحميل بنجاح",
+                fileDownloaded: "تم تحميل الملف",
+                confirmSkip: "هل أنت متأكد أنك تريد تخطي إضافة السعر الإجمالي؟",
+                searchResults: "نتائج البحث",
+                foundResults: "تم العثور على",
+                resultsFor: "نتيجة لـ",
+                noResultsFor: "لم يتم العثور على نتائج لـ",
+                openTime: "وقت الفتح",
+                phone: "الهاتف"
+            },
+            bn: {
+                appTitle: "এসজে বেকারি",
+                developerInfo: "ইলনাবাবি ইব্রাহিম দ্বারা উন্নত",
+                searchPlaceholder: "গ্রাহকের নাম অনুসারে অনুসন্ধান করুন...",
+                searchButton: "অনুসন্ধান",
+                allFilter: "সব",
+                eveningFilter: "সন্ধ্যার অর্ডার",
+                abdelazizFilter: "শীট আব্দুল আজিজ",
+                advancedFilters: "উন্নত ফিল্টার",
+                filterBySalesman: "বিক্রয় প্রতিনিধি দ্বারা ফিল্টার করুন",
+                filterByDriver: "ড্রাইভার দ্বারা ফিল্টার করুন",
+                allDrivers: "সমস্ত ড্রাইভার",
+                clearFilters: "ফিল্টার সাফ করুন",
+                totalCustomers: "মোট গ্রাহক",
+                salesMan: "বিক্রয় প্রতিনিধি",
+                coverageAreas: "কভারেজ এলাকা",
+                loadingData: "গুগল শীট থেকে ডেটা লোড হচ্ছে...",
+                downloadSheet: "শীট ডাউনলোড করুন",
+                deleteLastCustomer: "শেষ গ্রাহক মুছুন",
+                deleteAllData: "সমস্ত ডেটা মুছুন",
+                sheetActions: "শীট ক্রিয়া",
+                addTotalPrice: "মোট মূল্য যোগ করুন",
+                enterTotalAmount: "এই গ্রাহকের অর্ডারের জন্য মোট পরিমাণ লিখুন",
+                customer: "গ্রাহক",
+                salesRep: "বিক্রয় প্রতিনিধি",
+                area: "এলাকা",
+                totalPriceAmount: "মোট মূল্যের পরিমাণ",
+                enterAmount: "পরিমাণ লিখুন (0.00)",
+                skip: "স্কিপ করুন",
+                addTotal: "মোট যোগ করুন",
+                managerOnly: "এই বিভাগটি শুধুমাত্র ম্যানেজারের জন্য।",
+                enterPasswordAbdelaziz: "আব্দুল আজিজ শীট অ্যাক্সেস করতে পাসওয়ার্ড লিখুন",
+                password: "পাসওয়ার্ড",
+                enterPassword: "পাসওয়ার্ড লিখুন",
+                incorrectPassword: "ভুল পাসওয়ার্ড",
+                cancel: "বাতিল করুন",
+                accessSheet: "শীট অ্যাক্সেস করুন",
+                adminOnly: "এই বৈশিষ্ট্যটি অ্যাপ্লিকেশন প্রশাসকের জন্য।",
+                enterPasswordExport: "গ্রাহক ডেটা রপ্তানি করতে পাসওয়ার্ড লিখুন",
+                enterExportPassword: "রপ্তানি পাসওয়ার্ড লিখুন",
+                authorizeExport: "রপ্তানি অনুমোদন করুন",
+                notSpecified: "নির্দিষ্ট করা হয়নি",
+                viewOnMap: "মানচিত্রে দেখুন",
+                callNow: "এখন কল করুন",
+                noResults: "কোন ফলাফল পাওয়া যায়নি",
+                tryAgain: "আবার চেষ্টা করুন",
+                // إشعارات جديدة
+                exportSuccessful: "রপ্তানি সফল হয়েছে",
+                exportedWithoutPrice: "মূল্য যোগ না করে রপ্তানি করা হয়েছে",
+                exportedWithPrice: "রপ্তানি করা হয়েছে - মোট",
+                total: "মোট",
+                exportError: "রপ্তানি ত্রুটি",
+                mapLinkCopied: "মানচিত্র লিঙ্ক ক্লিপবোর্ডে কপি করা হয়েছে",
+                phoneCopied: "ফোন নম্বর ক্লিপবোর্ডে কপি করা হয়েছে",
+                copied: "কপি করা হয়েছে",
+                copiedSuccessfully: "সফলভাবে কপি করা হয়েছে",
+                dataLoaded: "ডেটা লোড হয়েছে",
+                customersLoaded: "গ্রাহক সফলভাবে লোড হয়েছে",
+                confirmDelete: "⚠️ মুছে ফেলার বিষয়টি নিশ্চিত করুন",
+                confirmDeleteMessage: "আপনি কি নিশ্চিত যে আপনি আব্দুল আজিজ শীট থেকে সমস্ত ডেটা মুছে ফেলতে চান? এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না!",
+                yesDelete: "হ্যাঁ, সব মুছে ফেলুন",
+                downloadSuccessful: "ডাউনলোড সফল হয়েছে",
+                fileDownloaded: "ফাইল ডাউনলোড করা হয়েছে",
+                confirmSkip: "আপনি কি নিশ্চিত যে আপনি মোট মূল্য যোগ করা এড়িয়ে যেতে চান?",
+                searchResults: "অনুসন্ধান ফলাফল",
+                foundResults: "পাওয়া গেছে",
+                resultsFor: "এর জন্য ফলাফল",
+                noResultsFor: "এর জন্য কোন ফলাফল পাওয়া যায়নি",
+                openTime: "খোলার সময়",
+                phone: "ফোন"
+            }
+        };
+
+        // نظام الإشعارات المحسّن
+        class NotificationSystem {
+            constructor() {
+                this.container = document.getElementById('notificationSystem');
+                this.notifications = new Map();
+                this.nextId = 1;
+                this.init();
+            }
+
+            init() {
+                if (!this.container) {
+                    this.container = document.createElement('div');
+                    this.container.className = 'notification-system';
+                    this.container.id = 'notificationSystem';
+                    document.body.appendChild(this.container);
+                }
+            }
+
+            show(options) {
+                const id = this.nextId++;
+                const notification = this.createNotification(id, options);
+                
+                this.notifications.set(id, notification);
+                this.container.appendChild(notification.element);
+
+                setTimeout(() => {
+                    notification.element.classList.add('show');
+                }, 10);
+
+                if (options.duration !== 0) {
+                    notification.timeout = setTimeout(() => {
+                        this.hide(id);
+                    }, options.duration || 5000);
+                }
+
+                if (options.sound) {
+                    this.playSound(options.sound);
+                }
+
+                if (options.desktop && this.supportsDesktopNotifications()) {
+                    this.showDesktopNotification(options);
+                }
+
+                return id;
+            }
+
+            createNotification(id, options) {
+                const element = document.createElement('div');
+                element.className = `notification ${options.type || 'info'}`;
+                if (options.important) element.classList.add('important');
+
+                const icon = this.getIcon(options.type);
+                const hasActions = options.actions && options.actions.length > 0;
+
+                element.innerHTML = `
+                    <div class="notification-icon">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">${options.title || ''}</div>
+                        <div class="notification-message">${options.message || ''}</div>
+                        ${hasActions ? this.createActionButtons(options.actions, id) : ''}
+                    </div>
+                    <button class="notification-close" onclick="notificationSystem.hide(${id})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    ${options.duration !== 0 ? `
+                    <div class="notification-progress">
+                        <div class="notification-progress-bar" style="transition-duration: ${options.duration || 5000}ms"></div>
+                    </div>
+                    ` : ''}
+                `;
+
+                if (options.duration !== 0) {
+                    setTimeout(() => {
+                        const progressBar = element.querySelector('.notification-progress-bar');
+                        if (progressBar) {
+                            progressBar.style.transform = 'scaleX(0)';
+                        }
+                    }, 10);
+                }
+
+                const notification = {
+                    id,
+                    element,
+                    timeout: null,
+                    options
+                };
+
+                return notification;
+            }
+
+            createActionButtons(actions, notificationId) {
+                const buttons = actions.map(action => `
+                    <button class="notification-btn ${action.primary ? 'primary' : 'secondary'}" 
+                            onclick="notificationSystem.handleAction(${notificationId}, '${action.id}')">
+                        ${action.text}
+                    </button>
+                `).join('');
+
+                return `<div class="notification-action">${buttons}</div>`;
+            }
+
+            handleAction(notificationId, actionId) {
+                const notification = this.notifications.get(notificationId);
+                if (notification && notification.options.onAction) {
+                    notification.options.onAction(actionId);
+                }
+                this.hide(notificationId);
+            }
+
+            hide(id) {
+                const notification = this.notifications.get(id);
+                if (!notification) return;
+
+                if (notification.timeout) {
+                    clearTimeout(notification.timeout);
+                }
+
+                notification.element.classList.add('hiding');
+                
+                setTimeout(() => {
+                    if (notification.element.parentNode) {
+                        notification.element.parentNode.removeChild(notification.element);
+                    }
+                    this.notifications.delete(id);
+                }, 400);
+            }
+
+            hideAll() {
+                this.notifications.forEach((notification, id) => {
+                    this.hide(id);
+                });
+            }
+
+            getIcon(type) {
+                const icons = {
+                    success: 'fa-check-circle',
+                    error: 'fa-exclamation-circle',
+                    warning: 'fa-exclamation-triangle',
+                    info: 'fa-info-circle'
+                };
+                return icons[type] || 'fa-bell';
+            }
+
+            playSound(soundType) {
+                const sounds = {
+                    success: 'https://assets.mixkit.co/active_storage/sfx/257/257-preview.mp3',
+                    error: 'https://assets.mixkit.co/active_storage/sfx/258/258-preview.mp3',
+                    warning: 'https://assets.mixkit.co/active_storage/sfx/249/249-preview.mp3',
+                    info: 'https://assets.mixkit.co/active_storage/sfx/247/247-preview.mp3'
+                };
+
+                try {
+                    const audio = new Audio(sounds[soundType] || sounds.info);
+                    audio.volume = 0.3;
+                    audio.play().catch(() => {});
+                } catch (error) {
+                    console.log('Sound not supported');
+                }
+            }
+
+            supportsDesktopNotifications() {
+                return 'Notification' in window;
+            }
+
+            requestDesktopPermission() {
+                if (this.supportsDesktopNotifications() && Notification.permission === 'default') {
+                    return Notification.requestPermission();
+                }
+                return Promise.resolve(Notification.permission);
+            }
+
+            showDesktopNotification(options) {
+                if (this.supportsDesktopNotifications() && Notification.permission === 'granted') {
+                    const notification = new Notification(options.title || 'SJ Bakery', {
+                        body: options.message,
+                        icon: '/favicon.ico',
+                        tag: 'sj-bakery'
+                    });
+
+                    notification.onclick = () => {
+                        window.focus();
+                        notification.close();
+                    };
+
+                    setTimeout(() => {
+                        notification.close();
+                    }, options.duration || 5000);
+                }
+            }
+
+            success(title, message, options = {}) {
+                return this.show({
+                    type: 'success',
+                    title: this.translateText(title),
+                    message: this.translateText(message),
+                    sound: 'success',
+                    ...options
+                });
+            }
+
+            error(title, message, options = {}) {
+                return this.show({
+                    type: 'error',
+                    title: this.translateText(title),
+                    message: this.translateText(message),
+                    sound: 'error',
+                    ...options
+                });
+            }
+
+            warning(title, message, options = {}) {
+                return this.show({
+                    type: 'warning',
+                    title: this.translateText(title),
+                    message: this.translateText(message),
+                    sound: 'warning',
+                    ...options
+                });
+            }
+
+            info(title, message, options = {}) {
+                return this.show({
+                    type: 'info',
+                    title: this.translateText(title),
+                    message: this.translateText(message),
+                    sound: 'info',
+                    ...options
+                });
+            }
+
+            translateText(text) {
+                const currentLang = getCurrentLanguage();
+                return translations[currentLang][text] || text;
+            }
+        }
+
+        // تهيئة نظام الإشعارات
+        const notificationSystem = new NotificationSystem();
+
+        // نظام إدارة اللغة
+        function getCurrentLanguage() {
+            return localStorage.getItem('sjBakeryLanguage') || 'en';
+        }
+
+        function setCurrentLanguage(lang) {
+            localStorage.setItem('sjBakeryLanguage', lang);
+        }
+
+        function changeLanguage(lang) {
+            setCurrentLanguage(lang);
+            applyLanguage(lang);
+            closeLanguageDropdown();
+        }
+
+        function applyLanguage(lang) {
+            // تحديث اتجاه الصفحة
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            
+            // تحديث النصوص
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // تحديث النصوص في العناصر الأخرى
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // تحديث نص اللغة الحالية
+            if (lang === 'en') {
+                currentLanguageSpan.textContent = 'English';
+            } else if (lang === 'ar') {
+                currentLanguageSpan.textContent = 'العربية';
+            } else if (lang === 'bn') {
+                currentLanguageSpan.textContent = 'বাংলা';
+            }
+            
+            // تحديث صورة العلم
+            const flagImg = languageBtn.querySelector('.language-flag');
+            if (lang === 'en') {
+                flagImg.src = 'https://i.ibb.co/3mW35h59/us.png';
+            } else if (lang === 'ar') {
+                flagImg.src = 'https://i.ibb.co/MkJQgM5h/download.png';
+            } else if (lang === 'bn') {
+                flagImg.src = 'https://i.ibb.co/S4ZnccXG/banghal.png';
+            }
+        }
+
+        function toggleLanguageDropdown() {
+            languageDropdown.classList.toggle('show');
+        }
+
+        function closeLanguageDropdown() {
+            languageDropdown.classList.remove('show');
+        }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            if (!languageBtn.contains(event.target) && !languageDropdown.contains(event.target)) {
+                closeLanguageDropdown();
+            }
+        });
+
+        // Password Management Functions
+        function checkAbdelazizAccess() {
+            return localStorage.getItem(PASSWORD_STATUS.ABDELAZIZ_ACCESS_GRANTED) === 'true';
+        }
+
+        function checkExportAccess() {
+            return localStorage.getItem(PASSWORD_STATUS.EXPORT_ACCESS_GRANTED) === 'true';
+        }
+
+        function grantAbdelazizAccess() {
+            localStorage.setItem(PASSWORD_STATUS.ABDELAZIZ_ACCESS_GRANTED, 'true');
+        }
+
+        function grantExportAccess() {
+            localStorage.setItem(PASSWORD_STATUS.EXPORT_ACCESS_GRANTED, 'true');
+        }
+
+        function revokeAllAccess() {
+            localStorage.removeItem(PASSWORD_STATUS.ABDELAZIZ_ACCESS_GRANTED);
+            localStorage.removeItem(PASSWORD_STATUS.EXPORT_ACCESS_GRANTED);
+        }
+
+        // Function to show password modal for Abdelaziz sheet
+        function showAbdelazizSheet() {
+            if (checkAbdelazizAccess()) {
+                showAbdelazizSheetContent();
+            } else {
+                showPasswordModal();
+            }
+        }
+
+        // Function to show password modal
+        function showPasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            modal.classList.add('active');
+            
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').style.display = 'none';
+            
+            setTimeout(() => {
+                const input = document.getElementById('passwordInput');
+                input.focus();
+            }, 400);
+        }
+
+        // Function to close password modal
+        function closePasswordModal() {
+            const modal = document.getElementById('passwordModal');
+            modal.classList.remove('active');
+        }
+
+        // Function to verify password for Abdelaziz sheet
+        function verifyPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === CORRECT_PASSWORD) {
+                grantAbdelazizAccess();
+                closePasswordModal();
+                showAbdelazizSheetContent();
+                
+                notificationSystem.success(
+                    'Access Granted',
+                    'Welcome to Abdelaziz sheet management',
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = 'var(--error)';
+                passwordInput.style.background = '#fff5f5';
+                
+                passwordInput.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+                
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                notificationSystem.error(
+                    'Access Denied',
+                    'Incorrect password entered',
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            }
+        }
+
+        // Function to handle Enter key in password input
+        function handlePasswordEnter(event) {
+            if (event.key === 'Enter') {
+                verifyPassword();
+            }
+        }
+
+        // Function to show export password modal
+        function showExportPasswordModal(customerData) {
+            if (checkExportAccess()) {
+                showTotalPriceModal(customerData);
+            } else {
+                currentExportCustomerData = customerData;
+                const modal = document.getElementById('exportPasswordModal');
+                modal.classList.add('active');
+                
+                document.getElementById('exportPasswordInput').value = '';
+                document.getElementById('exportPasswordError').style.display = 'none';
+                
+                setTimeout(() => {
+                    const input = document.getElementById('exportPasswordInput');
+                    input.focus();
+                }, 400);
+            }
+        }
+
+        // Function to close export password modal
+        function closeExportPasswordModal() {
+            const modal = document.getElementById('exportPasswordModal');
+            modal.classList.remove('active');
+        }
+
+        // Function to verify export password
+        function verifyExportPassword() {
+            const passwordInput = document.getElementById('exportPasswordInput');
+            const passwordError = document.getElementById('exportPasswordError');
+            const enteredPassword = passwordInput.value.trim();
+            
+            if (enteredPassword === CORRECT_EXPORT_PASSWORD) {
+                grantExportAccess();
+                closeExportPasswordModal();
+                showTotalPriceModal(currentExportCustomerData);
+                
+                notificationSystem.success(
+                    'Export Authorized',
+                    'You can now export customer data',
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            } else {
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = 'var(--error)';
+                passwordInput.style.background = '#fff5f5';
+                
+                passwordInput.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+                
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                notificationSystem.error(
+                    'Authorization Failed',
+                    'Incorrect export password',
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            }
+        }
+
+        // Function to handle Enter key in export password input
+        function handleExportPasswordEnter(event) {
+            if (event.key === 'Enter') {
+                verifyExportPassword();
+            }
+        }
+
+        // Function to actually show Abdelaziz sheet (after password verification)
+        function showAbdelazizSheetContent() {
+            currentFilter = 'abdelaziz';
+            currentDataSource = 'abdelaziz';
+            updateFilterButtons('abdelaziz');
+            
+            slidingFilterContainer.classList.remove('default-active');
+            isSlidingFilterOpen = false;
+            slidingFilterContent.classList.remove('active');
+            slidingFilterToggle.classList.remove('active');
+            
+            toggleFloatingButtons(true);
+            
+            fetchAbdelazizData();
+            
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
+            suggestions.style.display = 'none';
+            showFiltersAndStats();
+        }
+
+        // أمثلة على استخدام الإشعارات في تطبيقك
+        function showExportNotification(customerName, totalPrice) {
+            const currentLang = getCurrentLanguage();
+            if (totalPrice === '0') {
+                notificationSystem.success(
+                    'exportSuccessful',
+                    `${customerName} exportedWithoutPrice`,
+                    {
+                        duration: 3000,
+                        sound: true,
+                        desktop: true
+                    }
+                );
+            } else {
+                notificationSystem.success(
+                    'exportSuccessful',
+                    `${customerName} exportedWithPrice - total: $${parseFloat(totalPrice).toFixed(2)}`,
+                    {
+                        duration: 4000,
+                        sound: true,
+                        desktop: true
+                    }
+                );
+            }
+        }
+
+        function showErrorNotification(errorMessage) {
+            notificationSystem.error(
+                'exportError',
+                errorMessage,
+                {
+                    duration: 5000,
+                    sound: true,
+                    desktop: true,
+                    important: true
+                }
+            );
+        }
+
+        function showCopyNotification(type) {
+            const messages = {
+                map: 'mapLinkCopied',
+                phone: 'phoneCopied'
+            };
+            
+            notificationSystem.info(
+                'copied',
+                messages[type] || 'copiedSuccessfully',
+                {
+                    duration: 2000,
+                    sound: true
+                }
+            );
+        }
+
+        function showDataLoadedNotification(count) {
+            notificationSystem.success(
+                'dataLoaded',
+                `${count} customersLoaded`,
+                {
+                    duration: 3000,
+                    sound: true
+                }
+            );
+        }
+
+        function showDeleteNotification(type, title, message) {
+            const notificationTypes = {
+                success: 'success',
+                error: 'error',
+                warning: 'warning'
+            };
+            
+            notificationSystem[notificationTypes[type] || 'info'](
+                title,
+                message,
+                {
+                    duration: 4000,
+                    sound: true,
+                    desktop: true
+                }
+            );
+        }
+
+        // Function to extract unique sales men and drivers from data
+        function extractFilterData() {
+            const salesMenSet = new Set();
+            const driversSet = new Set();
+            
+            customers.forEach(customer => {
+                if (customer.salesMan && customer.salesMan.trim() !== '') {
+                    salesMenSet.add(customer.salesMan.trim());
+                }
+                if (customer.driver && customer.driver.trim() !== '') {
+                    driversSet.add(customer.driver.trim());
+                }
+            });
+            
+            allSalesMen = Array.from(salesMenSet).sort();
+            allDrivers = Array.from(driversSet).sort();
+            
+            updateAdvancedFilterOptions();
+        }
+
+        // Function to update advanced filter options
+        function updateAdvancedFilterOptions() {
+            salesManButtons.innerHTML = '';
+            
+            allSalesMen.forEach(salesMan => {
+                const button = document.createElement('button');
+                button.className = `filter-btn ${getSalesManButtonClass(salesMan)}`;
+                button.textContent = salesMan;
+                button.onclick = () => toggleSalesManFilter(button, salesMan);
+                salesManButtons.appendChild(button);
+            });
+            
+            driverSelect.innerHTML = '<option value="" data-i18n="allDrivers">All Drivers</option>';
+            
+            allDrivers.forEach(driver => {
+                const option = document.createElement('option');
+                option.value = driver;
+                option.textContent = driver;
+                driverSelect.appendChild(option);
+            });
+            
+            // تحديث النصوص بعد إضافة العناصر
+            applyLanguage(getCurrentLanguage());
+        }
+
+        // Function to get CSS class for sales man buttons
+        function getSalesManButtonClass(salesMan) {
+            const salesManLower = salesMan.toLowerCase();
+            if (salesManLower.includes('eslam') || salesManLower.includes('saif')) {
+                return 'eslam-btn';
+            } else if (salesManLower.includes('mohamed') || salesManLower.includes('alshaik')) {
+                return 'mohamed-btn';
+            } else if (salesManLower.includes('abdalrhman')) {
+                return 'abdalrhman-btn';
+            } else {
+                return 'eslam-btn';
+            }
+        }
+
+        // Function to toggle sliding filter
+        function toggleSlidingFilter() {
+            if (isSlidingFilterOpen) {
+                slidingFilterContent.classList.remove('active');
+                slidingFilterToggle.classList.remove('active');
+            } else {
+                slidingFilterContent.classList.add('active');
+                slidingFilterToggle.classList.add('active');
+            }
+            isSlidingFilterOpen = !isSlidingFilterOpen;
+        }
+
+        // Function to toggle sales man filter
+        function toggleSalesManFilter(button, salesMan) {
+            document.querySelectorAll('#salesManButtons .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            button.classList.toggle('active');
+            
+            if (button.classList.contains('active')) {
+                currentSalesManFilter = salesMan;
+            } else {
+                currentSalesManFilter = '';
+            }
+            
+            applyCurrentFilter();
+        }
+
+        // Function to apply advanced filters
+        function applyAdvancedFilters() {
+            currentDriverFilter = driverSelect.value;
+            applyCurrentFilter();
+        }
+
+        // Function to clear advanced filters
+        function clearAdvancedFilters() {
+            currentSalesManFilter = '';
+            currentDriverFilter = '';
+            
+            document.querySelectorAll('#salesManButtons .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            driverSelect.value = '';
+            
+            applyCurrentFilter();
+        }
+
+        // دالة إظهار/إخفاء القائمة العائمة
+        function toggleFloatingMenu() {
+            floatingMenu.classList.toggle('show');
+        }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            if (!floatingButtons.contains(event.target)) {
+                floatingMenu.classList.remove('show');
+            }
+        });
+
+        // دالة إظهار/إخفاء الأزرار العائمة
+        function toggleFloatingButtons(show) {
+            if (show) {
+                floatingButtons.classList.add('show');
+            } else {
+                floatingButtons.classList.remove('show');
+                floatingMenu.classList.remove('show');
+            }
+        }
+
+        // دالة تحميل شيت عبدالعزيز كملف Excel
+        function downloadAbdelazizSheet() {
+            try {
+                const now = new Date();
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const year = now.getFullYear();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                
+                const fileName = `sheet_${day}-${month}-${year}_${hours}-${minutes}.xlsx`;
+                const downloadUrl = 'https://docs.google.com/spreadsheets/d/1pv-QE1EmjCpl4MK-KKkDMe31HkcnGUIyHA0KoMfg2jI/export?format=xlsx';
+                
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = fileName;
+                link.target = '_blank';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                notificationSystem.success(
+                    'downloadSuccessful',
+                    `fileDownloaded: ${fileName}`,
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+                
+                floatingMenu.classList.remove('show');
+                
+            } catch (error) {
+                console.error('Download error:', error);
+                showDeleteNotification('error', 'Download Failed', 'Failed to download the sheet: ' + error.message);
+            }
+        }
+
+        // Function to show all customers
+        function showAllCustomers() {
+            currentFilter = 'all';
+            currentDataSource = 'main';
+            updateFilterButtons('all');
+            
+            slidingFilterContainer.classList.add('default-active');
+            isSlidingFilterOpen = false;
+            slidingFilterContent.classList.remove('active');
+            slidingFilterToggle.classList.remove('active');
+            
+            toggleFloatingButtons(false);
+            
+            applyCurrentFilter();
+            updateStatisticsForCurrentView();
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
+            suggestions.style.display = 'none';
+            showFiltersAndStats();
+        }
+
+        // Function to show Evening Orders
+        function showEveningOrders() {
+            currentFilter = 'evening';
+            currentDataSource = 'evening';
+            updateFilterButtons('evening');
+            
+            slidingFilterContainer.classList.remove('default-active');
+            isSlidingFilterOpen = false;
+            slidingFilterContent.classList.remove('active');
+            slidingFilterToggle.classList.remove('active');
+            
+            toggleFloatingButtons(false);
+            
+            fetchEveningOrdersData();
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
+            suggestions.style.display = 'none';
+            showFiltersAndStats();
+        }
+
+        // Function to fetch data from Abdelaziz Google Sheet
+        async function fetchAbdelazizData() {
+            try {
+                loadingDiv.style.display = 'block';
+                const response = await fetch(abdelazizSheetUrl);
+                
+                if (!response.ok) {
+                    throw new Error(`Network error: ${response.status}`);
+                }
+                
+                const csvText = await response.text();
+                processAbdelazizCSVData(csvText);
+                currentDataSource = 'abdelaziz';
+                
+            } catch (error) {
+                showError('Failed to load Abdelaziz sheet data: ' + error.message);
+            }
+        }
+
+        // Function to process Abdelaziz CSV data
+        function processAbdelazizCSVData(csvText) {
+            const rows = csvText.split('\n').filter(row => row.trim() !== '');
+            
+            if (rows.length <= 1) {
+                showError('No data found in Abdelaziz sheet');
+                return;
+            }
+
+            abdelazizCustomers = [];
+            
+            for (let i = 1; i < rows.length; i++) {
+                const cells = parseCSVRow(rows[i]);
+                if (cells.length >= 6) {
+                    const customer = {
+                        customer: cells[0] || '',
+                        salesMan: cells[1] || '',
+                        driver: cells[2] || '',
+                        area: cells[3] || '',
+                        openTime: cells[4] || '',
+                        totalPrice: cells[5] || '',
+                        source: 'abdelaziz'
+                    };
+                    
+                    if (customer.customer && customer.customer.trim() !== '') {
+                        abdelazizCustomers.push(customer);
+                    }
+                }
+            }
+
+            displayResults(abdelazizCustomers);
+            updateStatisticsForCurrentView();
+            loadingDiv.style.display = 'none';
+            
+            if (abdelazizCustomers.length > 0) {
+                showDataLoadedNotification(abdelazizCustomers.length);
+            }
+        }
+
+        // دالة عرض الاقتراحات التلقائية
+        function showSuggestions(searchTerm) {
+            if (!searchTerm || searchTerm.length < 1) {
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            let allCustomers = [];
+            
+            if (currentDataSource === 'main') {
+                allCustomers = customers;
+            } else if (currentDataSource === 'evening') {
+                allCustomers = eveningOrders;
+            } else if (currentDataSource === 'abdelaziz') {
+                allCustomers = abdelazizCustomers;
+            }
+
+            const filtered = allCustomers.filter(customer => 
+                customer.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                customer.area.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                customer.salesMan.toLowerCase().includes(searchTerm.toLowerCase())
+            ).slice(0, 8);
+
+            if (filtered.length === 0) {
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            suggestions.innerHTML = filtered.map(customer => `
+                <div class="suggestion-item" onclick="selectSuggestion('${customer.customer.replace(/'/g, "\\'")}')">
+                    <div class="suggestion-name">${customer.customer}</div>
+                    <div class="suggestion-details">
+                        <span class="suggestion-salesman">${customer.salesMan}</span>
+                        <span class="suggestion-area">${customer.area}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            suggestions.style.display = 'block';
+        }
+
+        // دالة اختيار اقتراح
+        function selectSuggestion(customerName) {
+            searchInput.value = customerName;
+            suggestions.style.display = 'none';
+            searchCustomer();
+        }
+
+        // Professional Modal Functions
+        function showTotalPriceModal(customerData) {
+            console.log('Showing modal for:', customerData);
+            currentCustomerData = customerData;
+            
+            document.getElementById('modalCustomerName').textContent = customerData.customer || '-';
+            document.getElementById('modalSalesMan').textContent = customerData.salesMan || '-';
+            document.getElementById('modalArea').textContent = customerData.area || '-';
+            
+            const modal = document.getElementById('totalPriceModal');
+            modal.classList.add('active');
+            
+            setTimeout(() => {
+                const input = document.getElementById('totalPriceInput');
+                input.focus();
+                input.select();
+            }, 400);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('totalPriceModal');
+            modal.classList.remove('active');
+        }
+
+        function handleSkip() {
+            closeModal();
+            exportToSheet(currentCustomerData, '0');
+        }
+
+        function handleAddTotal() {
+            const input = document.getElementById('totalPriceInput');
+            const totalPrice = input.value || '0';
+            
+            if (totalPrice === '0') {
+                const currentLang = getCurrentLanguage();
+                const confirmMessage = translations[currentLang].confirmSkip || 'Are you sure you want to skip adding total price?';
+                if (!confirm(confirmMessage)) {
+                    return;
+                }
+            }
+            
+            closeModal();
+            exportToSheet(currentCustomerData, totalPrice);
+            
+            input.value = '';
+        }
+
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                handleAddTotal();
+            }
+        }
+
+        // دالة تصدير البيانات للشيت
+        async function exportToSheet(customerData, totalPrice) {
+            try {
+                console.log('Starting export process:', customerData);
+                
+                const exportData = {
+                    customer: customerData.customer || '',
+                    salesMan: customerData.salesMan || '',
+                    driver: customerData.driver || '',
+                    area: customerData.area || '',
+                    openTime: customerData.openTime || '',
+                    totalPrice: totalPrice
+                };
+                
+                console.log('Export data:', exportData);
+                
+                const params = new URLSearchParams();
+                Object.keys(exportData).forEach(key => {
+                    if (exportData[key]) {
+                        params.append(key, exportData[key]);
+                    }
+                });
+                
+                const url = abdelazizScriptUrl + '?' + params.toString();
+                console.log('Sending to:', url);
+                
+                const response = await fetch(url);
+                console.log('Server response:', response.status, response.statusText);
+                
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status} ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                console.log('Export result:', result);
+                
+                showExportNotification(customerData.customer, totalPrice);
+                
+                if (currentDataSource === 'abdelaziz') {
+                    fetchAbdelazizData();
+                }
+                
+            } catch (error) {
+                console.error('Export error:', error);
+                showErrorNotification(error.message);
+            }
+        }
+
+        // دالة حذف آخر عميل
+        async function deleteLastCustomer() {
+            try {
+                const response = await fetch(abdelazizScriptUrl + '?action=deleteLast');
+                const result = await response.json();
+                
+                if (result.success) {
+                    showDeleteNotification('success', 'Success', 'Last customer deleted successfully');
+                    if (currentDataSource === 'abdelaziz') {
+                        fetchAbdelazizData();
+                    }
+                } else {
+                    showDeleteNotification('error', 'Delete Error', result.message || 'Failed to delete last customer');
+                }
+            } catch (error) {
+                showDeleteNotification('error', 'Connection Error', 'Could not connect to server: ' + error.message);
+            }
+            
+            floatingMenu.classList.remove('show');
+        }
+
+        // دالة إظهار تأكيد حذف كل البيانات
+        function showDeleteAllConfirmation() {
+            const notificationId = notificationSystem.warning(
+                'confirmDelete',
+                'confirmDeleteMessage',
+                {
+                    duration: 0,
+                    important: true,
+                    actions: [
+                        {
+                            id: 'cancel',
+                            text: 'cancel',
+                            primary: false
+                        },
+                        {
+                            id: 'delete',
+                            text: 'yesDelete',
+                            primary: true
+                        }
+                    ],
+                    onAction: (actionId) => {
+                        if (actionId === 'delete') {
+                            confirmDeleteAll();
+                        }
+                    }
+                }
+            );
+            
+            floatingMenu.classList.remove('show');
+        }
+
+        // دالة تأكيد حذف كل البيانات
+        async function confirmDeleteAll() {
+            try {
+                const response = await fetch(abdelazizScriptUrl + '?action=deleteAll');
+                const result = await response.json();
+                
+                if (result.success) {
+                    showDeleteNotification('success', 'Success', 'All data deleted successfully');
+                    if (currentDataSource === 'abdelaziz') {
+                        fetchAbdelazizData();
+                    }
+                } else {
+                    showDeleteNotification('error', 'Delete Error', result.message || 'Failed to delete data');
+                }
+            } catch (error) {
+                showDeleteNotification('error', 'Connection Error', 'Could not connect to server: ' + error.message);
+            }
+        }
+
+        // دالة نسخ النص إلى الحافظة
+        function copyToClipboard(text, type) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                if (successful) {
+                    showCopyNotification(type);
+                } else {
+                    showDeleteNotification('error', 'Copy Failed', 'Failed to copy to clipboard');
+                }
+            } catch (err) {
+                document.body.removeChild(textArea);
+                showDeleteNotification('error', 'Copy Failed', 'Failed to copy to clipboard');
+            }
+        }
+
+        // دالة التعامل مع النقر على زر النسخ
+        function handleCopyClick(event, text, type) {
+            event.preventDefault();
+            event.stopPropagation();
+            copyToClipboard(text, type);
+            return false;
+        }
+
+        // دالة التعامل مع النقر على رابط الخريطة
+        function handleMapClick(event, url) {
+            if (event.target.closest('.copy-btn-inside')) {
+                event.preventDefault();
+                return false;
+            }
+            window.open(url, '_blank');
+            event.preventDefault();
+            return false;
+        }
+
+        // دالة التعامل مع النقر على رابط الهاتف
+        function handlePhoneClick(event, phoneNumber) {
+            if (event.target.closest('.copy-btn-inside')) {
+                event.preventDefault();
+                return false;
+            }
+            window.location.href = 'tel:' + phoneNumber;
+            event.preventDefault();
+            return false;
+        }
+
+        // Close modals when clicking outside or pressing Escape
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('totalPriceModal');
+            const passwordModal = document.getElementById('passwordModal');
+            const exportPasswordModal = document.getElementById('exportPasswordModal');
+            
+            if (event.target === modal) {
+                closeModal();
+            }
+            if (event.target === passwordModal) {
+                closePasswordModal();
+            }
+            if (event.target === exportPasswordModal) {
+                closeExportPasswordModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                closePasswordModal();
+                closeExportPasswordModal();
+            }
+        });
+
+        // Auto-format input on blur
+        document.getElementById('totalPriceInput').addEventListener('blur', function() {
+            if (this.value) {
+                this.value = parseFloat(this.value).toFixed(2);
+            }
+        });
+
+        // Function to fetch data from main Google Sheet
+        async function fetchDataFromSheet() {
+            try {
+                loadingDiv.style.display = 'block';
+                const response = await fetch(mainSheetUrl);
+                
+                if (!response.ok) {
+                    throw new Error(`Network error: ${response.status}`);
+                }
+                
+                const csvText = await response.text();
+                processCSVData(csvText);
+                currentDataSource = 'main';
+                
+            } catch (error) {
+                showError('Failed to load data: ' + error.message);
+            }
+        }
+
+        // Function to fetch data from Evening Orders Google Sheet
+        async function fetchEveningOrdersData() {
+            try {
+                loadingDiv.style.display = 'block';
+                const response = await fetch(eveningOrdersSheetUrl);
+                
+                if (!response.ok) {
+                    throw new Error(`Network error: ${response.status}`);
+                }
+                
+                const csvText = await response.text();
+                processEveningOrdersData(csvText);
+                currentDataSource = 'evening';
+                
+            } catch (error) {
+                showError('Failed to load Evening Orders data: ' + error.message);
+            }
+        }
+
+        // Function to process main CSV data
+        function processCSVData(csvText) {
+            const rows = csvText.split('\n').filter(row => row.trim() !== '');
+            
+            if (rows.length <= 3) {
+                showError('No data found in the sheet');
+                return;
+            }
+
+            customers = [];
+            
+            for (let i = 2; i < rows.length; i++) {
+                const cells = parseCSVRow(rows[i]);
+                if (cells.length >= 7) {
+                    const customer = {
+                        customer: cells[0] || '',
+                        salesMan: cells[1] || '',
+                        location: cells[2] || '',
+                        driver: cells[3] || '',
+                        area: cells[4] || '',
+                        phone: cells[5] || '',
+                        openTime: cells[6] || ''
+                    };
+                    
+                    if (customer.customer && customer.customer.trim() !== '') {
+                        customers.push(customer);
+                    }
+                }
+            }
+
+            extractFilterData();
+            
+            updateStatisticsForCurrentView();
+            applyCurrentFilter();
+            loadingDiv.style.display = 'none';
+            
+            if (customers.length > 0) {
+                showDataLoadedNotification(customers.length);
+            }
+        }
+
+        // Function to process Evening Orders CSV data
+        function processEveningOrdersData(csvText) {
+            const rows = csvText.split('\n').filter(row => row.trim() !== '');
+            
+            if (rows.length < 3) {
+                showError('No data found in Evening Orders sheet');
+                return;
+            }
+
+            eveningOrders = [];
+            
+            for (let i = 2; i < rows.length; i++) {
+                const cells = parseCSVRow(rows[i]);
+                
+                const ordersFromThisRow = extractAllPossibleOrdersFromRow(cells, i);
+                
+                if (ordersFromThisRow.length > 0) {
+                    eveningOrders.push(...ordersFromThisRow);
+                }
+            }
+
+            if (eveningOrders.length === 0) {
+                showError('No evening orders found.');
+                return;
+            }
+            
+            updateStatisticsForCurrentView();
+            displayResults(eveningOrders);
+            loadingDiv.style.display = 'none';
+            
+            if (eveningOrders.length > 0) {
+                showDataLoadedNotification(eveningOrders.length);
+            }
+        }
+
+        function extractAllPossibleOrdersFromRow(cells, rowIndex) {
+            const orders = [];
+            
+            if (!cells || cells.length === 0) return orders;
+            
+            if (cells.length >= 10 && cells[3] && cells[3].trim() !== '') {
+                const order = {
+                    customer: cells[3].trim(),
+                    salesMan: cells[4]?.trim() || 'Evening Order',
+                    location: cells[5]?.trim() || '',
+                    driver: cells[6]?.trim() || '',
+                    area: cells[7]?.trim() || 'Evening',
+                    phone: cells[8]?.trim() || '',
+                    openTime: cells[9]?.trim() || 'Evening'
+                };
+                if (order.customer) {
+                    orders.push(order);
+                }
+            }
+            
+            if (cells.length >= 7 && cells[0] && cells[0].trim() !== '') {
+                const order = {
+                    customer: cells[0].trim(),
+                    salesMan: cells[1]?.trim() || 'Evening Order',
+                    location: cells[2]?.trim() || '',
+                    driver: cells[3]?.trim() || '',
+                    area: cells[4]?.trim() || 'Evening',
+                    phone: cells[5]?.trim() || '',
+                    openTime: cells[6]?.trim() || 'Evening'
+                };
+                if (order.customer && !orders.some(o => o.customer === order.customer)) {
+                    orders.push(order);
+                }
+            }
+            
+            for (let colIndex = 0; colIndex < cells.length; colIndex++) {
+                if (cells[colIndex] && cells[colIndex].trim() !== '' && 
+                    colIndex + 6 < cells.length &&
+                    cells[colIndex + 1] !== undefined) {
+                    
+                    const order = {
+                        customer: cells[colIndex].trim(),
+                        salesMan: cells[colIndex + 1]?.trim() || 'Evening Order',
+                        location: cells[colIndex + 2]?.trim() || '',
+                        driver: cells[colIndex + 3]?.trim() || '',
+                        area: cells[colIndex + 4]?.trim() || 'Evening',
+                        phone: cells[colIndex + 5]?.trim() || '',
+                        openTime: cells[colIndex + 6]?.trim() || 'Evening'
+                    };
+                    
+                    if (order.customer && 
+                        !orders.some(o => o.customer === order.customer) &&
+                        order.customer.length > 1) {
+                        orders.push(order);
+                    }
+                }
+            }
+            
+            return orders;
+        }
+
+        function applyCurrentFilter() {
+            if (currentDataSource === 'main') {
+                let filteredCustomers = customers;
+                
+                if (currentSalesManFilter) {
+                    filteredCustomers = filteredCustomers.filter(customer => 
+                        customer.salesMan.toLowerCase() === currentSalesManFilter.toLowerCase()
+                    );
+                }
+                
+                if (currentDriverFilter) {
+                    filteredCustomers = filteredCustomers.filter(customer => 
+                        customer.driver === currentDriverFilter
+                    );
+                }
+                
+                displayResults(filteredCustomers);
+            } else if (currentDataSource === 'evening') {
+                displayResults(eveningOrders);
+            } else if (currentDataSource === 'abdelaziz') {
+                displayResults(abdelazizCustomers);
+            }
+            updateStatisticsForCurrentView();
+        }
+
+        function parseCSVRow(row) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < row.length; i++) {
+                const char = row[i];
+                
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            
+            result.push(current.trim());
+            return result;
+        }
+
+        function formatPhoneNumber(phone) {
+            const currentLang = getCurrentLanguage();
+            if (!phone) return translations[currentLang].notSpecified || 'Not specified';
+            
+            const cleaned = phone.replace(/\D/g, '');
+            
+            if (cleaned.length === 10) {
+                return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+            } else if (cleaned.length === 11) {
+                return cleaned.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+            }
+            
+            return phone;
+        }
+
+        // Function to update statistics based on current view
+        function updateStatisticsForCurrentView() {
+            let dataToShow = [];
+            
+            if (currentDataSource === 'main') {
+                dataToShow = customers;
+                
+                if (currentSalesManFilter) {
+                    dataToShow = dataToShow.filter(customer => 
+                        customer.salesMan.toLowerCase() === currentSalesManFilter.toLowerCase()
+                    );
+                }
+                
+                if (currentDriverFilter) {
+                    dataToShow = dataToShow.filter(customer => 
+                        customer.driver === currentDriverFilter
+                    );
+                }
+                
+            } else if (currentDataSource === 'evening') {
+                dataToShow = eveningOrders;
+            } else if (currentDataSource === 'abdelaziz') {
+                dataToShow = abdelazizCustomers;
+            }
+            
+            const totalCustomers = dataToShow.length;
+            const activeSales = new Set(dataToShow.map(c => c.salesMan?.trim()).filter(Boolean)).size;
+            const totalAreas = new Set(dataToShow.map(c => c.area?.trim()).filter(Boolean)).size;
+
+            document.getElementById('totalCustomers').textContent = totalCustomers;
+            document.getElementById('activeSales').textContent = activeSales;
+            document.getElementById('totalAreas').textContent = totalAreas;
+        }
+
+        function displayResults(dataArray) {
+            const currentLang = getCurrentLanguage();
+            
+            if (dataArray.length === 0) {
+                resultsDiv.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <div>${translations[currentLang].noResults || 'No results found'}</div>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsDiv.innerHTML = dataArray.map((item, index) => {
+                return `
+                    <div class="customer-card" style="border-left: 4px solid ${item.source === 'abdelaziz' ? 'var(--abdelaziz)' : 'var(--primary)'};">
+                        <div class="customer-header">
+                            <div class="customer-name">
+                                ${item.customer || translations[currentLang].notSpecified || 'Not specified'}
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="customer-area">${item.area || translations[currentLang].notSpecified || 'Not specified'}</div>
+                                ${currentDataSource !== 'abdelaziz' ? `
+                                <button class="export-small export-btn" 
+                                        data-customer="${item.customer || ''}"
+                                        data-salesman="${item.salesMan || ''}"
+                                        data-driver="${item.driver || ''}"
+                                        data-area="${item.area || ''}"
+                                        data-opentime="${item.openTime || ''}"
+                                        title="Export to sheet m.abdelaziz">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                        
+                        <div class="customer-details">
+                            <div class="detail-item">
+                                <i class="fas fa-user-tie detail-icon"></i>
+                                <span><strong>${translations[currentLang].salesRep || 'Sales Rep'}:</strong> ${item.salesMan || translations[currentLang].notSpecified || 'Not specified'}</span>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-truck detail-icon"></i>
+                                <span><strong>${translations[currentLang].filterByDriver || 'Driver'}:</strong> ${item.driver || translations[currentLang].notSpecified || 'Not specified'}</span>
+                            </div>
+                            
+                            ${item.phone ? `
+                            <div class="detail-item">
+                                <i class="fas fa-phone detail-icon"></i>
+                                <span><strong>${translations[currentLang].phone || 'Phone'}:</strong> ${formatPhoneNumber(item.phone)}</span>
+                            </div>
+                            ` : ''}
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-clock detail-icon"></i>
+                                <span><strong>${translations[currentLang].openTime || 'Open Time'}:</strong> 
+                                    ${item.openTime ? `<span class="time-badge">${item.openTime}</span>` : translations[currentLang].notSpecified || 'Not specified'}
+                                </span>
+                            </div>
+
+                            ${currentDataSource === 'abdelaziz' && item.totalPrice && item.totalPrice !== '0' ? `
+                            <div class="detail-item">
+                                <i class="fas fa-money-bill-wave detail-icon"></i>
+                                <span><strong>${translations[currentLang].totalPriceAmount || 'Total Price'}:</strong> 
+                                    <span class="price-badge">${item.totalPrice}</span>
+                                </span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="customer-actions">
+                            ${item.location && item.location.startsWith('http') ? `
+                            <a href="${item.location}" target="_blank" class="map-link" onclick="handleMapClick(event, '${item.location}')">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${translations[currentLang].viewOnMap || 'View on Map'}
+                                <button class="copy-btn-inside" onclick="handleCopyClick(event, '${item.location}', 'map')" title="Copy map link">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </a>
+                            ` : ''}
+                            
+                            ${item.phone ? `
+                            <a href="tel:${item.phone.replace(/\D/g, '')}" class="phone-link" onclick="handlePhoneClick(event, '${item.phone.replace(/\D/g, '')}')">
+                                <i class="fas fa-phone-alt"></i>
+                                ${translations[currentLang].callNow || 'Call Now'}
+                                <button class="copy-btn-inside" onclick="handleCopyClick(event, '${item.phone.replace(/\D/g, '')}', 'phone')" title="Copy phone number">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // إضافة event listeners للأزرار بعد إنشاء الـ DOM
+            setTimeout(() => {
+                document.querySelectorAll('.export-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const customerData = {
+                            customer: this.getAttribute('data-customer'),
+                            salesMan: this.getAttribute('data-salesman'),
+                            driver: this.getAttribute('data-driver'),
+                            area: this.getAttribute('data-area'),
+                            openTime: this.getAttribute('data-opentime')
+                        };
+                        showExportPasswordModal(customerData);
+                    });
+                });
+            }, 100);
+        }
+
+        function showError(message) {
+            const currentLang = getCurrentLanguage();
+            loadingDiv.style.display = 'none';
+            resultsDiv.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>${message}</div>
+                    <button onclick="fetchDataFromSheet()" style="margin-top: 15px; padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                        ${translations[currentLang].tryAgain || 'Try Again'}
+                    </button>
+                </div>
+            `;
+            
+            notificationSystem.error(
+                'Loading Error',
+                message,
+                {
+                    duration: 5000,
+                    sound: true,
+                    important: true
+                }
+            );
+        }
+
+        function updateFilterButtons(activeFilter = 'all') {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (activeFilter === 'all') {
+                document.querySelector('.all-btn').classList.add('active');
+            } else if (activeFilter === 'evening') {
+                document.querySelector('.evening-btn').classList.add('active');
+            } else if (activeFilter === 'abdelaziz') {
+                document.querySelector('.abdelaziz-btn').classList.add('active');
+            }
+        }
+
+        // دالة البحث
+        function searchCustomer() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (!searchTerm) {
+                applyCurrentFilter();
+                showFiltersAndStats();
+                return;
+            }
+
+            isSearching = true;
+            let searchResults = [];
+
+            if (currentDataSource === 'main') {
+                searchResults = customers.filter(customer => 
+                    customer.customer.toLowerCase().includes(searchTerm) ||
+                    customer.area.toLowerCase().includes(searchTerm) ||
+                    customer.salesMan.toLowerCase().includes(searchTerm) ||
+                    customer.driver.toLowerCase().includes(searchTerm)
+                );
+            } else if (currentDataSource === 'evening') {
+                searchResults = eveningOrders.filter(order => 
+                    order.customer.toLowerCase().includes(searchTerm) ||
+                    order.area.toLowerCase().includes(searchTerm) ||
+                    order.salesMan.toLowerCase().includes(searchTerm)
+                );
+            } else if (currentDataSource === 'abdelaziz') {
+                searchResults = abdelazizCustomers.filter(customer => 
+                    customer.customer.toLowerCase().includes(searchTerm) ||
+                    customer.area.toLowerCase().includes(searchTerm) ||
+                    customer.salesMan.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            displayResults(searchResults);
+            updateStatisticsForCurrentView();
+            suggestions.style.display = 'none';
+            
+            hideFiltersAndStats();
+            
+            if (searchResults.length > 0) {
+                notificationSystem.info(
+                    'searchResults',
+                    `foundResults ${searchResults.length} resultsFor "${searchTerm}"`,
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            } else {
+                notificationSystem.warning(
+                    'noResults',
+                    `noResultsFor "${searchTerm}"`,
+                    {
+                        duration: 3000,
+                        sound: true
+                    }
+                );
+            }
+        }
+
+        // دالة مسح البحث
+        function clearSearch() {
+            searchInput.value = '';
+            clearSearchBtn.classList.remove('visible');
+            suggestions.style.display = 'none';
+            isSearching = false;
+            applyCurrentFilter();
+            showFiltersAndStats();
+        }
+
+        // إظهار/إخفاء الفلاتر والإحصائيات
+        function showFiltersAndStats() {
+            filtersStatsContainer.classList.remove('hidden');
+        }
+
+        function hideFiltersAndStats() {
+            filtersStatsContainer.classList.add('hidden');
+        }
+
+        // event listeners للبحث
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.trim();
+            
+            if (searchTerm !== '') {
+                clearSearchBtn.classList.add('visible');
+                showSuggestions(searchTerm);
+            } else {
+                clearSearchBtn.classList.remove('visible');
+                suggestions.style.display = 'none';
+            }
+        });
+
+        // event listener لإخفاء الاقتراحات عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            if (!searchInput.contains(event.target) && !suggestions.contains(event.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        // event listener للتنقل في الاقتراحات باستخدام لوحة المفاتيح
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const items = suggestions.querySelectorAll('.suggestion-item');
+                if (items.length === 0) return;
+
+                let currentIndex = -1;
+                items.forEach((item, index) => {
+                    if (item.classList.contains('active')) {
+                        currentIndex = index;
+                        item.classList.remove('active');
+                    }
+                });
+
+                if (e.key === 'ArrowDown') {
+                    currentIndex = (currentIndex + 1) % items.length;
+                } else {
+                    currentIndex = (currentIndex - 1 + items.length) % items.length;
+                }
+
+                items[currentIndex].classList.add('active');
+                items[currentIndex].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter' && suggestions.style.display === 'block') {
+                const activeItem = suggestions.querySelector('.suggestion-item.active');
+                if (activeItem) {
+                    activeItem.click();
+                } else {
+                    searchCustomer();
+                }
+            } else if (e.key === 'Escape') {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchCustomer();
+            }
+        });
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // تطبيق اللغة المختارة
+            const currentLang = getCurrentLanguage();
+            applyLanguage(currentLang);
+            
+            toggleFloatingButtons(false);
+            fetchDataFromSheet();
+            
+            notificationSystem.requestDesktopPermission().then(permission => {
+                if (permission === 'granted') {
+                    console.log('Desktop notifications enabled');
+                }
+            });
+            
+            setTimeout(() => {
+                if (currentFilter === 'all') {
+                    slidingFilterContainer.classList.add('default-active');
+                    isSlidingFilterOpen = false;
+                    slidingFilterContent.classList.remove('active');
+                    slidingFilterToggle.classList.remove('active');
+                }
+            }, 1000);
+            
+            setInterval(fetchDataFromSheet, 1000000);
+        });
+    </script>
+</body>
+</html>
